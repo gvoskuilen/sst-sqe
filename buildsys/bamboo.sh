@@ -1746,6 +1746,10 @@ dobuild() {
     echo "--------------------PRE-BUILD ENVIRONMENT VARIABLE DUMP--------------------"
     env | sort
     echo "--------------------PRE-BUILD ENVIRONMENT VARIABLE DUMP--------------------"
+    ## GV ADDED FOR TESTING
+    echo "TEST DEP STRING COMPLETE, exiting!"
+    exit 0
+
     echo "--------------------modules status--------------------"
     ModuleEx avail
     ModuleEx list
