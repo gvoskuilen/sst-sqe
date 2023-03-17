@@ -1419,30 +1419,10 @@ sstDepsDoDependencies ()
 # use getopts
 OPTIND=1
 
-while getopts :k:D:d:p:z:b:g:G:m:M:i:o:h:H:r:s:q:e:4:I:N:a:c:A: opt
+while getopts :D:d:p:z:b:g:G:m:M:i:o:h:H:r:s:q:e:N:a:c:A: opt
 
 do
     case "$opt" in
-        k) # DiskSim
-            echo "# found the -k (disKsim) option, with value $OPTARG"
-            # process arg
-            case "$OPTARG" in
-                default|static) # build default DiskSim
-                    echo "# (default) static: will build static DiskSim (except on MacOS)"
-                        # Do not build DiskSim on Mac OS X or 32-bit Linux
-                    if [ ! $SST_DEPS_OS_NAME = "Darwin" ]
-                    then
-                        . ${SST_DEPS_BIN}/sstDep_disksim_4.0.sh
-                    fi
-                    ;;
-                none) # do not build (explicit)
-                    echo "# none: will not build DiskSim"
-                    ;;
-                *) # unknown DiskSim argument
-                    echo "# Unknown argument '$OPTARG', will not build DiskSim"
-                    ;;
-            esac
-            ;;
         d) # DRAMSim
             echo "# found the -d (Dramsim) option, with value $OPTARG"
             # process arg
@@ -1853,37 +1833,6 @@ do
                     echo "#default build of Omnet++"
                    # Linux uses modules to select OMNET++, no need to build it
                     echo "#  NOTE: Sorry, -e option deprecated on Linux. Using prebuilt under Modules."
-                    ;;
-            esac
-            ;;
-            # NOTE: tried to get this to work (err on missing
-            # mandatory OPTARG), but the feature appears broken.
-            # ":") echo "Mandatory option missing: $opt"
-            #     ;;
-        4)  # Do portals 4
-            echo "# found the -4 (portals4) option, with value $OPTARG"
-            # process arg
-            case "$OPTARG" in
-                stabledevel)   # Test Portals 4
-                    echo "# stabledevel: will use Portals 4"
-                    . ${SST_DEPS_BIN}/sstDep_portals4_stabledevel.sh
-                    ;;
-                none|default)  # Do not do the Portals 4 test
-                    echo "# default: will not test Portals 4"
-                    ;;
-            esac
-            ;;
-        I)  # Do Iris test
-            echo "# found the -I (Iris) option, with value $OPTARG"
-            # process arg
-            case "$OPTARG" in
-                stabledevel)   # do the Iris test
-                    echo "# stabledevel: Do the Iris test"
-                             # instead of sourcing a file simply set the flag
-                    export SST_BUILD_IRIS=1
-                    ;;
-                none|default)  # Do not do the Iris test case
-                    echo "# default: will not do the Iris test "
                     ;;
             esac
             ;;
