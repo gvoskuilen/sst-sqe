@@ -1412,7 +1412,7 @@ sstDepsDoDependencies ()
 # use getopts
 OPTIND=1
 
-while getopts :D:d:p:b:g:G:m:M:h:H:r:s:q:e:N:a:A: opt
+while getopts :D:d:G:m:M:h:H:r:s:q:e:N:a:A: opt
 
 do
     case "$opt" in
@@ -1465,99 +1465,6 @@ do
                     ;;
                 *) # unknown DRAMSim argument
                     echo "# Unknown argument '$OPTARG', will not build DRAMsim3"
-                    ;;
-            esac
-            ;;
-        p) # ParMETIS
-            echo "# found the -p (Parmetis) option, with value $OPTARG"
-            # process arg
-            case "$OPTARG" in
-                default|3.1.1) # build default ParMETIS
-                    echo "# (default) 3.1.1: will build ParMETIS 3.1.1"
-                    . ${SST_DEPS_BIN}/sstDep_parmetis_3.1.1.sh
-                    ;;
-                none) # do not build (explicit)
-                    echo "# none: will not build ParMETIS"
-                    ;;
-                *) # unknown ParMETIS argument
-                    echo "# Unknown argument '$OPTARG', will not build ParMETIS"
-                    ;;
-            esac
-            ;;
-        b) # Boost
-            echo "# found the -b (Boost) option, with value $OPTARG"
-
-            if [ $SST_DEPS_OS_NAME = "Darwin" ]
-            then
-                # Macos now uses modules to select Boost, no need to build it
-                echo "#  NOTE: Sorry, -b option deprecated on Mac OS; Boost selection done in bamboo.sh"
-
-            else
-                # Linux uses modules to select Boost, no need to build it
-                echo "#  NOTE: Sorry, -b option deprecated on Linux"
-            fi
-            ;;
-        g) # sst-gem5
-            echo "# found the -g (Gem5) option, with value $OPTARG"
-            # process arg
-            case "$OPTARG" in
-                SST-3.1.1) # build for 3.1.1 release
-                    echo "# SST-3.1.1: will build gem5 3.1.1 tagged"
-                    . ${SST_DEPS_BIN}/sstDep_gem5_SST-3.1.1.sh
-                    ;;
-                SST-3.1.1-with-sstdevice) # build for 3.1.1 release (with SSTDEVICE enabled)
-                    echo "# SST-3.1.1: will build gem5 3.1.1 tagged (with SSTDEVICE enabled)"
-                    . ${SST_DEPS_BIN}/sstDep_gem5_SST-3.1.1_with_sstdevice.sh
-                    ;;
-                SST-3.1.0) # build for 3.1.0 release
-                    echo "# SST-3.1.0: will build gem5 3.1.0 tagged"
-                    . ${SST_DEPS_BIN}/sstDep_gem5_SST-3.1.0.sh
-                    ;;
-                SST-3.1.0-with-sstdevice) # build for 3.1.0 release (with SSTDEVICE enabled)
-                    echo "# SST-3.1.0: will build gem5 3.1.0 tagged (with SSTDEVICE enabled)"
-                    . ${SST_DEPS_BIN}/sstDep_gem5_SST-3.1.0_with_sstdevice.sh
-                    ;;
-                SST-3.0.0) # build for 3.0.0 release
-                    echo "# SST-3.0.0: will build gem5 3.0.0 tagged"
-                    . ${SST_DEPS_BIN}/sstDep_gem5_SST-3.0.0.sh
-                    ;;
-                SST-2.3.1) # build for 2.3.1 release
-                    echo "# SST-2.3.0: will build gem5 2.3.1 tagged"
-                    . ${SST_DEPS_BIN}/sstDep_gem5_SST-2.3.1.sh
-                    ;;
-                SST-2.3.0) # build for 2.3.0 release
-                    echo "# SST-2.3.0: will build gem5 2.3.0 tagged"
-                    . ${SST_DEPS_BIN}/sstDep_gem5_SST-2.3.0.sh
-                    ;;
-                stabledevel) # build latest sst-gem5
-                    echo "# stabledevel: will build latest repository sst-gem5"
-                    . ${SST_DEPS_BIN}/sstDep_gem5_stabledevel.sh
-                    ;;
-                stabledevel-with-sstdevice) # build latest sst-gem5 (with SSTDEVICE enabled)
-                    echo "# stabledevel-with-sstdevice: will build latest repository sst-gem5 (with SSTDEVICE enabled)"
-                    . ${SST_DEPS_BIN}/sstDep_gem5_stabledevel_with_sstdevice.sh
-                    ;;
-                stabledevel-static) # build latest sst-gem5 (static library)
-                    echo "# stabledevel-static: will build latest repository sst-gem5 (static library)"
-                    . ${SST_DEPS_BIN}/sstDep_gem5_stabledevel_static.sh
-                    ;;
-                gcc-4.6.4) # build latest sst-gem5 using gcc-4.6.4
-                    echo "# gcc-4.6.4: will build latest repository sst-gem5 using gcc-4.6.4"
-                    . ${SST_DEPS_BIN}/sstDep_gem5_mixed_ompi_1.7.2_gcc_4.6.4.sh
-                    ;;
-                default|004) # build default sst-gem5
-                    # Don't build for Mac OS X
-                    if [ ! $SST_DEPS_OS_NAME = "Darwin" ]
-                    then
-                        echo "# (default) 004: will build sst-gem5 v004"
-                        . ${SST_DEPS_BIN}/sstDep_gem5_sstv004.sh
-                    fi
-                    ;;
-                none) # do not build (explicit)
-                    echo "# none: will not build gem5"
-                    ;;
-                *) # unknown gem5 argument
-                    echo "# Unknown argument '$OPTARG', will not build gem5"
                     ;;
             esac
             ;;
