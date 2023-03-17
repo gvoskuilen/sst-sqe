@@ -322,7 +322,6 @@ dotests() {
 
     #  Second parameter is compiler choice, if non-default.
     #  If it is Intel, Need a GCC library also
-    #    Going to load the gcc-4.8.1 module for now
 
    echo "-- Number processers"
    if [ `uname` == "Darwin" ] ; then
@@ -354,9 +353,9 @@ dotests() {
    export JENKINS_PROJECT=`echo $WORKSPACE | awk -F'/' '{print $6}'`
    export BAMBOO_SCENARIO=$1
 
-echo " #####################################################"
+   echo " #####################################################"
    echo "parameter \$2 is $2  "
-echo " #####################################################"
+   echo " #####################################################"
    echo "SST_MULTI_THREAD_COUNT: ${SST_MULTI_THREAD_COUNT}"
    echo "SST_MULTI_RANK_COUNT: ${SST_MULTI_RANK_COUNT}"
     if [[ ${SST_MULTI_THREAD_COUNT:+isSet} == isSet ]] ||
@@ -391,12 +390,6 @@ echo " #####################################################"
     rm -Rf ${SST_TEST_INPUTS_TEMP}
     mkdir -p ${SST_TEST_INPUTS_TEMP}
 
-### Testing changed by New Test Frameworks
-#    # Do we run the Macro Tests
-#    if [ $1 == "sst-macro_withsstcore_mac" ]   || [ $1 == "sst-macro_nosstcore_mac" ] ||
-#       [ $1 == "sst-macro_withsstcore_linux" ] || [ $1 == "sst-macro_nosstcore_linux" ] ||
-#       [ $1 ==  sst_Macro_make_dist ] ; then
-
     # FOR TESTS WITHOUT CORE, WE USE THE ORIG BAMBOO TESTSUITE; OTHERWISE
     # LET THE NEW TESTFRAMEWORKS RUN, NORMALLY
     # Do we run the Macro Tests
@@ -422,121 +415,6 @@ echo " #####################################################"
 ##########################################################################3
 
 
-    if [[ $1 == *sstmainline_config_valgrind* ]] ; then
-
-        echo "                   module list"
-        ModuleEx list
-
-        ####   export variables  Library path, PATH, SST_ROOT, SST_TEST_ROOT
-        #
-        echo $LD_LIBRARY_PATH | grep /usr/local/lib
-        if [ $? != 0 ]
-        then
-            export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib
-        fi
-        export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$SST_BASE/local/sst-core/lib
-        ##     Source the install location variables from the build
-        . ../../SST_deps_env.sh
-
-##    GEM5SST, QSIM and CHDL have been omitted from this list
-
-        export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$SST_DEPS_INSTALL_DRAMSIM:$SST_DEPS_INSTALL_HYBRIDSIM:$SST_DEPS_INSTALL_NVDIMMSIM
-        export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$SST_DEPS_INSTALL_GOBLIN_HMCSIM:$SST_DEPS_INSTALL_RAMULATOR:$SST_DEPS_INSTALL_HBM_DRAMSIM2
-
-        if [ `uname` == "Darwin" ]
-        then
-           export DYLD_LIBRARY_PATH=$LD_LIBRARY_PATH
-        fi
-
-        export PATH=/home/jpvandy/bin:$PATH:$SST_INSTALL_BIN_USER
-
-        export SST_ROOT=$SST_BASE/devel/trunk
-
-        export SST_TEST_ROOT=`pwd`/test
-        ####    Source the testDefinitions
-        . test/include/testDefinitions.sh
-
-        echo ' '; echo "Inserting Valgrind commands" ; echo ' '
-        ./test/utilities/insertValgrind
-
-     #   Only run EmberSweep in Valgrind if explict request.
-     #       In that case run only EmberSweep Suite.
-        if [[ $1 == "sstmainline_config_valgrind_ES" ]] ; then
-### Tested by New Test Frameworks            ${SST_TEST_SUITES}/testSuite_EmberSweep.sh
-            return
-        fi
-        if [[ $1 == "sstmainline_config_valgrind_ESshmem" ]] ; then
-### Tested by New Test Frameworks            ${SST_TEST_SUITES}/testSuite_ESshmem.sh
-            return
-        fi
-    fi
-        if [[ $1 == "sstmainline_config_valgrind_memHA" ]] ; then
-### Tested by New Test Frameworks            ${SST_TEST_SUITES}/testSuite_memHA.sh
-            return
-        fi
-
-    if [[ $1 == *sstmainline_config_test_output_config* ]]
-    then
-        ./test/utilities/Build-output-config-check
-        pwd
-        ls -l run.for.output.config
-        ./run.for.output.config
-        return
-    fi
-
-    #   Enable the --output-config option in (most) tests
-    #      (activated by Environment Variable)
-
-    if [[ ${SST_TEST_OUTPUT_CONFIG:+isSet} == isSet ]] ; then
-        echo ' '; echo "Generating \"--output-config\" test" ; echo ' '
-        ./test/utilities/GenerateOutputConfigTest
-    fi
-
-    # Run test suites
-
-
-    # DO NOT pass args to the test suite, it confuses
-    # shunit. Use an environment variable instead.
-echo B4      $SST_SUITES_TO_RUN
-
-      if [[ ${SST_SUITES_TO_RUN:+isSet} == isSet ]] ; then
-         for S in $SST_SUITES_TO_RUN
-         do
-           ${SST_TEST_SUITES}/testSuite_${S}.sh
-         done
-         return
-      fi
-
-### NOTE: $1 is set to sstmainline_config_all is set when doing a make dist test, we want to avoid this
-###
-### Tested by New Test Frameworks          if [ $1 == "sstmainline_config_all" ] ; then
-### Tested by New Test Frameworks
-### Tested by New Test Frameworks             pushd ${SST_ROOT}/test/testSuites
-### Tested by New Test Frameworks             echo \$SST_TEST_SUITES = $SST_TEST_SUITES
-### Tested by New Test Frameworks             echo "     Content of file, SuitesToOmitFromAll"
-### Tested by New Test Frameworks             cat SuitesToOmitFromAll
-### Tested by New Test Frameworks             echo ' '
-### Tested by New Test Frameworks             ## strip any comment off
-### Tested by New Test Frameworks             cat SuitesToOmitFromAll | awk  '{print $1}' > __omitlist__
-### Tested by New Test Frameworks             echo "      Suites to explictly OMIT from the \"all\" scenario:"
-### Tested by New Test Frameworks             ls testSuite_*sh | grep  -f __omitlist__
-### Tested by New Test Frameworks             echo ' '
-### Tested by New Test Frameworks             #   Build the Suite list for the "All" scenario
-### Tested by New Test Frameworks             ls testSuite_*sh | grep -v -f __omitlist__ > Suite.list
-### Tested by New Test Frameworks             echo "all() {" > files.for.all
-### Tested by New Test Frameworks             sed  s\%^%\${SST_TEST_SUITES}/% Suite.list >> files.for.all
-### Tested by New Test Frameworks             echo "}" >> files.for.all
-### Tested by New Test Frameworks             . files.for.all               # Source the subroutine including list
-### Tested by New Test Frameworks             popd
-### Tested by New Test Frameworks             all
-### Tested by New Test Frameworks             return
-### Tested by New Test Frameworks        fi
-
-### Tested by New Test Frameworks    if [ $1 == "sstmainline_config_no_gem5" ] ; then
-### Tested by New Test Frameworks        ${SST_TEST_SUITES}/testSuite_Ariel.sh
-### Tested by New Test Frameworks    fi
-
-    #
     #  Run only GPU test only
     #
     if [[ ($1 == "sstmainline_config_linux_with_cuda") || ($1 == "sstmainline_config_linux_with_cuda_no_mpi") ]]
