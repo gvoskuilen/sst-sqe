@@ -1383,27 +1383,20 @@ sstDepsDoDependencies ()
 #   -g [arg6] -m [arg7] -i [arg8] -o [arg9] -h [arg10] -s [arg11]
 #   -q [arg12] [buildtype]
 # where
-#   -k DiskSim version (default|static|none)
 #   -d DRAMSim version (default|stabledevel|2.2|2.2.2|r4b00b22|none)
 #   -D DRAMsim3 version (default|stabledevel|none)
 #   -p ParMETIS version (default|3.1.1|none)
-#   -z Zoltan version (default|3.2|3.83.8.3|none)
 #   -b Boost version (default|1.50|1.49|1.43|none)
 #   -g gem5 version (default|4.0|stabledevel|gcc-4.6.4|none)
 #   -G Goblim HMCSim (default|stabledevel|none)
 #   -m McPAT version (default|beta|none)
 #   -M macsim version (default|1.1|1.2_pre|1.2|2.0.3|2.0.4|2.1.0|2.2.0)
-#   -i IntSim version (default|static|none)
-#   -o ORION version (default|static|none)
 #   -h HotSpot version (default|static|none)
 #   -s sstmacro version (default|2.2.0|2.3.0|2.4.0-beta1|2.4.0|stabledevel|none)
 #   -q qsim version (default|0.1.3|SST-2.3|stabledevel|none)
 #   -e phoenixsim (default)
-#   -4 portals4 version (default|none|stabledevel)
-#   -I iris test version (default|none|stabledevel)
 #   -N nvdimmsim (default)
 #   -a Ariel Pintool (2.13-61206)
-#   -c chdl (default)
 #   -H HBM_DRAMSim2 (default)
 #   -r Ramulator (default)
 #   -A GPGPUSim (stabledevel|1.1|master|default|none)
@@ -1419,7 +1412,7 @@ sstDepsDoDependencies ()
 # use getopts
 OPTIND=1
 
-while getopts :D:d:p:z:b:g:G:m:M:i:o:h:H:r:s:q:e:N:a:c:A: opt
+while getopts :D:d:p:b:g:G:m:M:h:H:r:s:q:e:N:a:A: opt
 
 do
     case "$opt" in
@@ -1488,30 +1481,6 @@ do
                     ;;
                 *) # unknown ParMETIS argument
                     echo "# Unknown argument '$OPTARG', will not build ParMETIS"
-                    ;;
-            esac
-            ;;
-        z) # Zoltan
-            echo "# found the -z (Zoltan) option, with value $OPTARG"
-            # process arg
-            case "$OPTARG" in
-                default|3.8) # build default Zoltan
-                    echo "# (default) 3.8: will build Zoltan 3.8"
-                    . ${SST_DEPS_BIN}/sstDep_zoltan_3.8.sh
-                    ;;
-                3.83) # build Zoltan 3.83
-                    echo "#  will build Zoltan 3.83"
-                    . ${SST_DEPS_BIN}/sstDep_zoltan_3.83.sh
-                    ;;
-                3.2) # build default Zoltan
-                    echo "#  will build Zoltan 3.2"
-                    . ${SST_DEPS_BIN}/sstDep_zoltan_3.2.sh
-                    ;;
-                none) # do not build (explicit)
-                    echo "# none: will not build Zoltan"
-                    ;;
-                *) # unknown Zoltan argument
-                    echo "# Unknown argument '$OPTARG', will not build Zoltan"
                     ;;
             esac
             ;;
@@ -1704,38 +1673,6 @@ do
             esac
       fi
             ;;
-        i) # IntSim
-            echo "# found the -i (Intsim) option, with value $OPTARG"
-            # process arg
-            case "$OPTARG" in
-                default|static) # build default IntSim
-                    echo "# (default) static: will build static IntSim"
-                    . ${SST_DEPS_BIN}/sstDep_intsim_static.sh
-                    ;;
-                none) # do not build (explicit)
-                    echo "# none: will not build IntSim"
-                    ;;
-                *) # unknown gem5 argument
-                    echo "# Unknown argument '$OPTARG', will not build IntSim"
-                    ;;
-            esac
-            ;;
-        o) # ORION
-            echo "# found the -o (Orion) option, with value $OPTARG"
-            # process arg
-            case "$OPTARG" in
-                default|static) # build default Orion
-                    echo "# (default) static: will build static Orion"
-                    . ${SST_DEPS_BIN}/sstDep_orion_static.sh
-                    ;;
-                none) # do not build (explicit)
-                    echo "# none: will not build Orion"
-                    ;;
-                *) # unknown gem5 argument
-                    echo "# Unknown argument '$OPTARG', will not build Orion"
-                    ;;
-            esac
-            ;;
         h) # HotSpot
             echo "# found the -h (Hotspot) option, with value $OPTARG"
             # process arg
@@ -1871,15 +1808,6 @@ do
             esac
             ;;
 
-        c)  # Build CHDL
-            echo "# found the -c (chdl) option, with value $OPTARG"
-            # process arg
-            case "$OPTARG" in
-                none|default)  # Do not build CHDL
-                    echo "# none:  will not build CHDL"
-                    ;;
-            esac
-            ;;
 
         A)  # Build GPGPUSim
             echo "# found the -A (GPGPUSim) option, with value $OPTARG"
