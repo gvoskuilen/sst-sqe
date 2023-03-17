@@ -415,114 +415,22 @@ dotests() {
 ##########################################################################3
 
 
+    #   Enable the --output-config option in (most) tests
+    #      (activated by Environment Variable)
+
+    if [[ ${SST_TEST_OUTPUT_CONFIG:+isSet} == isSet ]] ; then
+        echo ' '; echo "Generating \"--output-config\" test" ; echo ' '
+        ./test/utilities/GenerateOutputConfigTest
+    fi
+
+### NOTE: $1 is set to sstmainline_config_all is set when doing a make dist test, we want to avoid this
+
+    #
     #  Run only GPU test only
     #
     if [[ ($1 == "sstmainline_config_linux_with_cuda") || ($1 == "sstmainline_config_linux_with_cuda_no_mpi") ]]
     then
         ${SST_TEST_SUITES}/testSuite_gpgpu.sh
-        return
-    fi
-
-    #
-    #  Run only Streams test only
-    #
-    if [ $1 == "sstmainline_config_stream" ]
-    then
-        ${SST_TEST_SUITES}/testSuite_stream.sh
-        return
-    fi
-
-    #
-    #  Run only openMP
-    #
-    if [ $1 == "sstmainline_config_openmp" ]
-    then
-        ${SST_TEST_SUITES}/testSuite_Sweep_openMP.sh
-        return
-    fi
-
-    #
-    #  Run only dirSweep3Cache
-    #
-    if [ $1 == "sstmainline_config_dir3cache" ]
-    then
-        ${SST_TEST_SUITES}/testSuite_dir3LevelSweep.sh
-        return
-    fi
-
-    #
-    #  Run only diropenMP
-    #
-    if [ $1 == "sstmainline_config_diropenmp" ]
-    then
-        ${SST_TEST_SUITES}/testSuite_dirSweep.sh
-        return
-    fi
-
-    #
-    #  Run only dirSweepB
-    #
-    if [ $1 == "sstmainline_config_diropenmpB" ]
-    then
-        ${SST_TEST_SUITES}/testSuite_dirSweepB.sh
-        return
-    fi
-
-    #
-    #  Run only dirSweepI
-    #
-    if [ $1 == "sstmainline_config_diropenmpI" ]
-    then
-        ${SST_TEST_SUITES}/testSuite_dirSweepI.sh
-        return
-    fi
-
-    #
-    #  Run only dir Non Cacheable
-    #
-    if [ $1 == "sstmainline_config_dirnoncacheable" ]
-    then
-        ${SST_TEST_SUITES}/testSuite_dirnoncacheable_openMP.sh
-        return
-    fi
-
-    #
-    #  Run only openMP and memHierarchy
-    #
-    if [ $1 == "sstmainline_config_memH_only" ]
-    then
-        ${SST_TEST_SUITES}/testSuite_openMP.sh
-        ${SST_TEST_SUITES}/testSuite_memHierarchy_bin.sh
-        return
-    fi
-
-    #
-    #   Test for the new memH via Ariel testing
-    #
-    #   With optional split into two tests
-    #
-    if [ $1 == "sstmainline_config_memH_Ariel" ]
-    then
-        GROUP=0
-        if [[ ${SST_SWEEP_SPLIT:+isSet} == isSet ]] ; then
-            GROUP=${SST_SWEEP_SPLIT}
-        fi
-        if [ $GROUP != 2 ] ; then
-#                                                               GROUP ONE
-            ${SST_TEST_SUITES}/testSuite_openMP.sh              #     9
-            ${SST_TEST_SUITES}/testSuite_diropenMP.sh           #     9
-            ${SST_TEST_SUITES}/testSuite_dirSweepB.sh           #    16
-            ${SST_TEST_SUITES}/testSuite_Sweep_openMP.sh        #  1024
-            ${SST_TEST_SUITES}/testSuite_dirSweep.sh            #  1152
-        fi
-        if [ $GROUP == 1 ] ; then
-            return
-        fi
-#                                                               GROUP TWO
-        ${SST_TEST_SUITES}/testSuite_dirnoncacheable_openMP.sh  #     8
-        ${SST_TEST_SUITES}/testSuite_noncacheable_openMP.sh     #     8
-        ${SST_TEST_SUITES}/testSuite_dirSweepI.sh               #   384
-        ${SST_TEST_SUITES}/testSuite_dir3LevelSweep.sh          #  1152
         return
     fi
 
@@ -532,129 +440,10 @@ dotests() {
 
     if [ $1 == "sstmainline_config_memH_wo_openMP" ]
     then
-### Tested by New Test Frameworks        if [[ $SST_ROOT == *Ariel* ]] ; then
-### Tested by New Test Frameworks            pushd ${SST_TEST_SUITES}
-### Tested by New Test Frameworks            ln -s ${SST_TEST_SUITES}/testSuite_Ariel.sh testSuite_Ariel_extra.sh
-### Tested by New Test Frameworks            ${SST_TEST_SUITES}/testSuite_Ariel_extra.sh
-### Tested by New Test Frameworks            popd
-### Tested by New Test Frameworks        fi
-### Tested by New Test Frameworks                export SST_BUILD_PROSPERO_TRACE_FILE=1
-### Tested by New Test Frameworks                pushd ${SST_TEST_SUITES}
-### Tested by New Test Frameworks                  ln -s ${SST_TEST_SUITES}/testSuite_prospero.sh testSuite_prospero_pin.sh
-### Tested by New Test Frameworks                  ${SST_TEST_SUITES}/testSuite_prospero_pin.sh
-### Tested by New Test Frameworks                  unset SST_BUILD_PROSPERO_TRACE_FILE
-### Tested by New Test Frameworks                popd
-### Tested by New Test Frameworks        ${SST_TEST_SUITES}/testSuite_SiriusZodiacTrace.sh
-### Tested by New Test Frameworks        ${SST_TEST_SUITES}/testSuite_embernightly.sh
-### NOTE: NORMALLY SKIPPED               ${SST_TEST_SUITES}/testSuite_BadPort.sh
-### Tested by New Test Frameworks        ${SST_TEST_SUITES}/testSuite_memHierarchy_sdl.sh
-### Tested by New Test Frameworks        ${SST_TEST_SUITES}/testSuite_memHA.sh
-### Tested by New Test Frameworks        ${SST_TEST_SUITES}/testSuite_memHSieve.sh
-### Tested by New Test Frameworks        ${SST_TEST_SUITES}/testSuite_CramSim.sh
-### Tested by New Test Frameworks        ${SST_TEST_SUITES}/testSuite_hybridsim.sh
-### Tested by New Test Frameworks        ${SST_TEST_SUITES}/testSuite_miranda.sh
-### Tested by New Test Frameworks        ${SST_TEST_SUITES}/testSuite_cassini_prefetch.sh
-### Tested by New Test Frameworks                ${SST_TEST_SUITES}/testSuite_prospero.sh
-### Tested by New Test Frameworks        ${SST_TEST_SUITES}/testSuite_Ariel.sh
         return
     fi
 
     PATH=${PATH}:${SST_ROOT}/../sqe/test/utilities
-    if [ $1 == "sstmainline_config_develautotester_linux" ] ; then
-        $SST_ROOT/../sqe/test/utilities/invokeSuite memHierarchy_sdl 2 2 all autotest_multirank_plus_multithread_2x2
-        invokeSuite ESshmem     2 2 ESshmem=1:106  autotest_multirank_plus_multithread
-        invokeSuite merlin  2 2 dragon_128 autotest_multirank_plus_multithread
-        invokeSuite CramSim 2 2 4_         autotest_multirank_plus_multithread
-        invokeSuite memHA   2 2 Distrib    autotest_multirank_plus_multithread
-    fi
-
-    if [ $1 == "sstmainline_config_develautotester_mac" ] ; then
-        $SST_ROOT/../sqe/test/utilities/invokeSuite memHierarchy_sdl 2 2 all autotest_multirank_plus_multithread_2x2
-        invokeSuite ESshmem     2 2 ESshmem=1:106  autotest_multirank_plus_multithread
-        invokeSuite merlin  2 2 dragon_128 autotest_multirank_plus_multithread
-        invokeSuite CramSim 2 2 4_         autotest_multirank_plus_multithread
-        invokeSuite memHA   2 2 Distrib    autotest_multirank_plus_multithread
-    fi
-
-### Tested by New Test Frameworks    ${SST_TEST_SUITES}/testSuite_Ariel.sh
-### Tested by New Test Frameworks    ${SST_TEST_SUITES}/testSuite_juno.sh
-### Tested by New Test Frameworks    ${SST_TEST_SUITES}/testSuite_Samba.sh
-### Tested by New Test Frameworks    ${SST_TEST_SUITES}/testSuite_MesstestSuite_Messierier.sh
-### Tested by New Test Frameworks    ${SST_TEST_SUITES}/testSuite_CramSim.sh
-### Tested by New Test Frameworks    ${SST_TEST_SUITES}/testSuite_hybridsim.sh
-### Tested by New Test Frameworks    ${SST_TEST_SUITES}/testSuite_SiriusZodiacTrace.sh
-### Tested by New Test Frameworks    ${SST_TEST_SUITES}/testSuite_memHierarchy_sdl.sh
-### Tested by New Test Frameworks    ${SST_TEST_SUITES}/testSuite_memHSieve.sh
-### Tested by New Test Frameworks    ${SST_TEST_SUITES}/testSuite_kingsley.sh
-### Tested by New Test Frameworks    ${SST_TEST_SUITES}/testSuite_sst_GNA.sh
-### Tested by New Test Frameworks    ${SST_TEST_SUITES}/testSuite_shogun.sh
-
-
-### Tested by New Test Frameworks    ${SST_TEST_SUITES}/testSuite_simpleComponent.sh
-### Tested by New Test Frameworks    ${SST_TEST_SUITES}/testSuite_sstexternalelement.sh
-### Tested by New Test Frameworks    ${SST_TEST_SUITES}/testSuite_sst_info_test.sh
-### Tested by New Test Frameworks    ${SST_TEST_SUITES}/testSuite_simpleLookupTableComponent.sh
-### Tested by New Test Frameworks    ${SST_TEST_SUITES}/testSuite_cacheTracer.sh
-### Tested by New Test Frameworks    ${SST_TEST_SUITES}/testSuite_miranda.sh
-### NOTE: NORMALLY SKIPPED           ${SST_TEST_SUITES}/testSuite_BadPort.sh
-
-    # Add other test suites here, i.e.
-    # ${SST_TEST_SUITES}/testSuite_moe.sh
-    # ${SST_TEST_SUITES}/testSuite_larry.sh
-    # ${SST_TEST_SUITES}/testSuite_curly.sh
-    # ${SST_TEST_SUITES}/testSuite_shemp.sh
-    # etc.
-
-### Tested by New Test Frameworks    ${SST_TEST_SUITES}/testSuite_merlin.sh
-### Tested by New Test Frameworks    ${SST_TEST_SUITES}/testSuitetestSuite_qos_qos.sh
-### Tested by New Test Frameworks    ${SST_TEST_SUITES}/testSuite_embernightly.sh
-
-### Tested by New Test Frameworks    ${SST_TEST_SUITES}/testSuite_simpleSimulation_CarWash.sh
-### Tested by New Test Frameworks    ${SST_TEST_SUITES}/testSuite_simpleDistribComponent.sh
-
-    # Only run EmberSweep with valgrind with explict request.
-    #    Valgrind on 180 test Suite takes 15 hours. (Aug. 2016)
-    #    memHA add to the separate list Dec. 2017
-    if [[ $1 != "sstmainline_config_valgrind" ]] ; then
-### Tested by New Test Frameworks       ${SST_TEST_SUITES}/testSuite_memHA.sh
-### Tested by New Test Frameworks       ${SST_TEST_SUITES}/testSuite_EmberSweep.sh
-### Tested by New Test Frameworks       ${SST_TEST_SUITES}/testSuite_ESshmem.sh
-        echo ""
-    fi
-
-    if [[ (`echo $1 | grep no_mpi` == "") ]] && [[ $1 != "sstmainline_config_valgrind" ]] ; then
-        #  Zoltan test requires MPI to execute.
-        #  sstmainline_config_no_gem5 deliberately omits Zoltan, so must skip test.
-        #  Valgrind test as inserted here is incompatible with partitioning tests.
-        if [ $1 != "sstmainline_config_linux_with_ariel" ] ; then
-            ${SST_TEST_SUITES}/testSuite_zoltan.sh
-            ${SST_TEST_SUITES}/testSuite_partitioner.sh
-        fi
-    fi
-### Tested by New Test Frameworks    ${SST_TEST_SUITES}/testSuite_simpleRNGComponent.sh
-### Tested by New Test Frameworks    ${SST_TEST_SUITES}/testSuite_simpleStatisticsComponent.sh
-
-### Tested by New Test Frameworks            if [[ ${INTEL_PIN_DIRECTORY:+isSet} == isSet ]] ; then
-### Tested by New Test Frameworks                export SST_BUILD_PROSPERO_TRACE_FILE=1
-### Tested by New Test Frameworks                pushd ${SST_TEST_SUITES}
-### Tested by New Test Frameworks                  ln -s ${SST_TEST_SUITES}/testSuite_prospero.sh testSuite_prospero_pin.sh
-### Tested by New Test Frameworks                  ${SST_TEST_SUITES}/testSuite_prospero_pin.sh
-### Tested by New Test Frameworks                  unset SST_BUILD_PROSPERO_TRACE_FILE
-### Tested by New Test Frameworks                popd
-### Tested by New Test Frameworks            fi
-### Tested by New Test Frameworks            ${SST_TEST_SUITES}/testSuite_prospero.sh
-#
-### Tested by New Test Frameworks    ${SST_TEST_SUITES}/testSuite_check_maxrss.sh
-### Tested by New Test Frameworks    ${SST_TEST_SUITES}/testSuite_cassini_prefetch.sh
-### Tested by New Test Frameworks    ${SST_TEST_SUITES}/testSuite_simpleMessageGeneratorComponent.sh
-### Tested by New Test Frameworks    ${SST_TEST_SUITES}/testSuite_VaultSim.sh
-
-# For New Test Frameworks, we must not delete the SST installation
-#    # Purge SST installation
-#    if [[ ${SST_RETAIN_BIN:+isSet} != isSet ]]
-#    then
-#        rm -Rf ${SST_INSTALL}
-#    fi
 
 }
 ###-END-DOTESTS
