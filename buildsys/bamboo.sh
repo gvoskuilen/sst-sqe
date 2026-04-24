@@ -788,11 +788,18 @@ linuxSetMPI() {
    # load ccache
    echo "Try loading ccache/ccache-4.12"
    if ModuleEx load ccache/ccache-4.12; then
-       echo "ccache successfully loaded"
+       echo "ccache module successfully loaded"
        export CCACHE_MAXSIZE=10G
        export CCACHE_NOHASHDIR=1
        export CCACHE_NODIRECT=1
        # specify OMPI compiler wrappers so we caputure the build for ccache
+       export OMPI_CC=gcc
+       export OMPI_CXX=g++
+   elif command -v ccache >/dev/null 2>&1; then
+       echo "ccache is installed"
+       export CCACHE_MAXSIZE=10G
+       export CCACHE_NOHASHDIR=1
+       export CCACHE_NODIRECT=1
        export OMPI_CC=gcc
        export OMPI_CXX=g++
    fi
