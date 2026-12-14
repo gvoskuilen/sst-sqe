@@ -1240,6 +1240,7 @@ print_and_dump_loc() {
 }
 
 config_and_build() {
+
     local repo_name="$1"
     local selected_config="$2"
     local install_dir="$3"
@@ -1618,6 +1619,11 @@ dobuild() {
     ModuleEx list
     echo "--------------------modules status--------------------"
 
+    echo "==============================TEST CCACHE========================================="
+    env | grep '^CCACHE_'
+    ccache -p
+    ccache -s
+    
     config_and_build \
         sst-core \
         "${SST_SELECTED_CORE_CONFIG}" \
@@ -1655,6 +1661,10 @@ dobuild() {
         "${SST_SELECTED_JUNO_CONFIG}"
     dobuild_handle_error $? juno
 
+    echo "==============================TEST CCACHE========================================="
+    env | grep '^CCACHE_'
+    ccache -p
+    ccache -s
     return 0
 }
 
