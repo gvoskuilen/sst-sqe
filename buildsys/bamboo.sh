@@ -1581,6 +1581,10 @@ dobuild() {
 
     export PATH=$SST_CORE_INSTALL_BIN:$SST_ELEMENTS_INSTALL_BIN:$PATH
 
+    printf 'Before getconfig: CC=%s CXX=%s\n' "${CC-<unset>}" "${CXX-<unset>}"
+    printf 'Before getconfig: gcc=%s g++=%s\n' \
+            "$(command -v gcc)" "$(command -v g++)"
+
     # obtain dependency and configure args
     getconfig $buildtype $architecture $kernel
 
